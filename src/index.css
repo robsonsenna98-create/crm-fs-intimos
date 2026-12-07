@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 285 25% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 285 25% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 285 25% 14%;
+    --primary: 330 82% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 330 90% 96%;
+    --secondary: 270 60% 52%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-soft: 270 80% 96%;
+    --muted: 300 10% 96%;
+    --muted-foreground: 285 8% 44%;
+    --accent: 330 90% 96%;
+    --accent-foreground: 330 70% 38%;
+    --destructive: 0 78% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 300 12% 90%;
+    --input: 300 12% 88%;
+    --ring: 330 82% 52%;
+    --radius: 0.85rem;
+    --success: 152 62% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 34 92% 48%;
+    --warning-foreground: 0 0% 100%;
+
+    --sidebar-background: 285 62% 11%;
+    --sidebar-foreground: 300 30% 92%;
+    --sidebar-primary: 330 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 285 45% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 285 40% 20%;
+    --sidebar-ring: 330 85% 55%;
+    --info: 220 85% 56%;
+    --info-foreground: 0 0% 100%;
+
+    --gradient-brand: linear-gradient(135deg, hsl(330 82% 52%), hsl(270 60% 52%));
+    --shadow-card: 0 1px 2px hsl(285 25% 14% / 0.04), 0 8px 24px -12px hsl(330 60% 40% / 0.12);
+    --shadow-brand: 0 12px 32px -12px hsl(330 82% 52% / 0.45);
+    --gradient-sidebar: linear-gradient(180deg, hsl(285 62% 13%), hsl(300 60% 9%));
+
+    --chart-1: 330 82% 52%;
+    --chart-2: 270 60% 52%;
+    --chart-3: 300 50% 70%;
+    --chart-4: 200 70% 50%;
+    --chart-5: 34 92% 48%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { @apply font-display; letter-spacing: -0.02em; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ring; }
+}
+
+@layer utilities {
+  .bg-brand-gradient { background-image: var(--gradient-brand); }
+  .bg-sidebar-gradient { background-image: var(--gradient-sidebar); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-brand { box-shadow: var(--shadow-brand); }
+  .text-brand-gradient { background-image: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
