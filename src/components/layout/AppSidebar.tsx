@@ -6,6 +6,7 @@ import {
   Handshake,
   Activity,
   BarChart3,
+  Bot,
   Settings,
   LogOut,
   CheckSquare,
@@ -85,9 +86,9 @@ export function AppSidebar() {
 
   // Filtra "Empresas" se a org não vende pra PJ (default false).
   const generalItems = baseGeneralItems.filter((item) => !item.requiresPJ || vendePj);
-  
+
   const [atRiskOpen, setAtRiskOpen] = useState(false);
-  
+
 
   const isActive = (path: string) =>
     path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
@@ -150,6 +151,19 @@ export function AppSidebar() {
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="Em Risco" onClick={() => setAtRiskOpen(true)} className="hover:bg-accent/50 cursor-pointer">
                     <AlertTriangle className="h-4 w-4" />{!collapsed && <span>Em Risco</span>}
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Maria (IA)">
+                    <a
+                      href="https://maria-fs-intimos.vercel.app"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:bg-accent/50"
+                    >
+                      <Bot className="h-4 w-4" />
+                      {!collapsed && <span>Maria (IA)</span>}
+                    </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
