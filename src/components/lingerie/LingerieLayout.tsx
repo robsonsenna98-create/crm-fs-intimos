@@ -28,7 +28,12 @@ function Navegacao({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-1">
       {MENU.filter((m) => pode(...m.areas)).map((m) =>
-        m.fase ? (
+        m.externo ? (
+          <a key={m.rota} href={m.rota} target="_blank" rel="noreferrer" onClick={onNavigate}
+            className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[15px] font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent">
+            <m.icone className="h-5 w-5" />{m.titulo}
+          </a>
+        ) : m.fase ? (
           <div key={m.rota} title="Disponível em breve" className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-2.5 text-[15px] text-sidebar-foreground/45">
             <m.icone className="h-5 w-5" />
             <span className="flex-1">{m.titulo}</span>
@@ -76,6 +81,7 @@ function BarraTopo({ onMenu }: { onMenu: () => void }) {
     const alvo = MENU.find((m) => pode(...m.areas) && m.titulo.toLowerCase().includes(t));
     if (!alvo) { toast.error("Nada encontrado para essa busca"); return; }
     if (alvo.fase) { toast.info(`${alvo.titulo} chega na Fase ${alvo.fase}`); return; }
+    if (alvo.externo) { window.open(alvo.rota, "_blank", "noreferrer"); setBusca(""); return; }
     navigate(alvo.rota); setBusca("");
   };
 

@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Home, Users, Package, Boxes, Factory, IdCard, ShoppingBag, HeartHandshake, Wallet, BarChart3, Sparkles } from "lucide-react";
+import { Home, Users, Package, Boxes, Factory, IdCard, ShoppingBag, HeartHandshake, Wallet, BarChart3, Sparkles, Bot } from "lucide-react";
 
 export type Perfil = "administrador" | "gerente" | "vendedor" | "producao" | "estoquista" | "financeiro";
 
@@ -13,7 +13,7 @@ export const PERFIS: { value: Perfil; label: string; descricao: string }[] = [
 ];
 export const labelPerfil = (p?: string | null) => PERFIS.find((x) => x.value === p)?.label ?? "Sem perfil";
 
-export interface ItemMenu { titulo: string; rota: string; icone: LucideIcon; areas: string[]; fase?: number }
+export interface ItemMenu { titulo: string; rota: string; icone: LucideIcon; areas: string[]; fase?: number; externo?: boolean }
 
 /** Itens com "fase" ainda não foram construídos e aparecem desabilitados. */
 export const MENU: ItemMenu[] = [
@@ -27,5 +27,6 @@ export const MENU: ItemMenu[] = [
   { titulo: "Financeiro", rota: "/financeiro", icone: Wallet, areas: ["financeiro"] },
   { titulo: "Relatórios", rota: "/relatorios", icone: BarChart3, areas: ["relatorios"] },
   { titulo: "Nina IA", rota: "/nina", icone: Sparkles, areas: ["nina"] },
+  { titulo: "Maria (IA)", rota: "https://maria-fs-intimos.vercel.app", icone: Bot, areas: [], externo: true },
   { titulo: "Usuários", rota: "/usuarios", icone: Users, areas: ["usuarios"] },
 ];
